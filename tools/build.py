@@ -9,7 +9,7 @@ with sync_playwright() as p:
     pg.goto('file://'+R+'/index.html'); pg.wait_for_timeout(400)
     pg.add_style_tag(content='#cv{position:fixed;inset:0;z-index:999}#cv svg{width:100%;height:100%}')
     pg.evaluate("()=>{const d=document.createElement('div');d.id='cv';document.body.appendChild(d)}")
-    for f in ['Grandstander','Luckiest Guy','Berkshire Swash','Creepster']: pg.evaluate("f=>document.fonts.load('800 40px \"'+f+'\"')",f)
+    for f in ['Grandstander','Luckiest Guy','Berkshire Swash','Creepster','Passion One','Young Serif']: pg.evaluate("f=>document.fonts.load('800 40px \"'+f+'\"')",f)
     ids=pg.evaluate('BOOKS.map(b=>b.id)')
     for i,x in enumerate(ids):
         pg.evaluate("i=>{document.getElementById('cv').innerHTML=Art.cover(BOOKS[i])}",i)

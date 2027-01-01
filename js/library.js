@@ -2,19 +2,25 @@
 (function(){
 'use strict';
 var B=window.BOOKS,by={},$=function(s,r){return (r||document).querySelector(s);};
-B.forEach(function(b){by[b.id]=b;});
-var GEN={funny:{name:'Funny',long:'Funny and wacky',bg:'#C9302C'},magic:{name:'Magic',long:'Magic and fantasy',bg:'#241757'},life:{name:'Real Life',long:'School, friends and adventures',bg:'#1F6E9E'},spooky:{name:'Spooky',long:'Spooky stories',bg:'#14262E'},chapter:{name:'Chapter Books',long:'Chapter books'}};
-var SHELVES=['funny','magic','spooky','chapter','life'],SCARE=['','A little giggly-spooky','Quite spooky','Really spooky'];
+B.forEach(function(b){by[b.id]=b;b.cast=b.cast||{};b.ask=b.ask||[];
+ /* *several words* becomes *several* *words*, so italics survive a page break */
+ if(b.genre==='novel')b.chapters.forEach(function(c){c.text=c.text.replace(/\*([^*]+)\*/g,function(m,x){return x.split(' ').map(function(w){return '*'+w+'*';}).join(' ');});});});
+var GEN={funny:{name:'Funny',long:'Funny and wacky',bg:'#C9302C'},magic:{name:'Magic',long:'Magic and fantasy',bg:'#241757'},life:{name:'Real Life',long:'School, friends and adventures',bg:'#1F6E9E'},spooky:{name:'Spooky',long:'Spooky stories',bg:'#14262E'},chapter:{name:'Chapter Books',long:'Chapter books with pictures'},novel:{name:'Novels',long:'Novels: all words, and you imagine the pictures',bg:'#2E3A46'},
+ animals:{name:'Animals',long:'Animals',bg:'#2F6B45'},space:{name:'Space and Earth',long:'Space, oceans, volcanoes and weather',bg:'#1B2450'},people:{name:'Amazing People',long:'Amazing people and their true stories',bg:'#8A4B22'},history:{name:'American History',long:'American history',bg:'#24466B'}};
+var FLOORS={home:['funny','magic','spooky','chapter','novel','life'],true:['animals','space','people','history']},floor='home',SCARE=['','A little giggly-spooky','Quite spooky','Really spooky'];
 var ORDER={funny:['principal-potato','super-sock','burpzilla','inspector-quackers','talking-toilet','grandma-turbo','super-sock-2','robot-homework','space-chickens','quackers-pickle','knight-who-tooted','broccoli-bandits','great-pants-escape','backward-machine','mayor-nibbles','ninja-nap','brave-banana']};
-function list(g){var l=B.filter(function(b){return g==='chapter'?b.chapters:b.genre===g;}),o=ORDER[g];
+function fact(b){return !!b.quiz;}
+function plain(t){return t.replace(/\*/g,'');}
+function factText(p){return p[1]+(/[.!?]$/.test(p[1])?'':'.')+' '+p[2]+(p[3]?' Did you know? '+p[3]:'');}
+function list(g){var l=B.filter(function(b){return g==='chapter'?b.chapters&&b.genre!=='novel':b.genre===g;}),o=ORDER[g];
  return l.map(function(b,i){return [b,(b.isNew&&g!=='chapter'?0:1000)+(o&&o.indexOf(b.id)>=0?o.indexOf(b.id):i)];}).sort(function(a,b){return a[1]-b[1];}).map(function(x){return x[0];});}
-function storyText(b){return b.pages?b.pages.map(function(p){return p[1];}).join(' '):b.chapters.map(function(c){return c.text.replace(/\[\[[\s\S]*?\]\]/g,' ');}).join(' ');}
+function storyText(b){return b.pages?b.pages.map(function(p){return fact(b)?factText(p):p[1];}).join(' '):b.chapters.map(function(c){return c.text.replace(/\[\[[\s\S]*?\]\]/g,' ');}).join(' ');}
 function minutes(b){return Math.max(3,Math.round(storyText(b).split(/\s+/).length/(b.chapters?130:110)));}
 function ghosts(n){var o='';for(var i=1;i<=3;i++)o+='<svg viewBox="0 0 24 26" style="opacity:'+(i<=n?1:.28)+'" aria-hidden="true"><path d="M3 25V12a9 9 0 0 1 18 0v13l-4.500-3.500L12 25l-4.500-3.500z" fill="#fff"/><circle cx="9" cy="11.500" r="1.800" fill="#14262E"/><circle cx="15" cy="11.500" r="1.800" fill="#14262E"/></svg>';return '<span class="ghosts">'+o+'</span>';}
 var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* Pages are measured with the reading fonts, so those load first. */
-var FONTS=false,fontsReady=document.fonts&&document.fonts.load?Promise.all(['400 20px Andika','700 20px Andika','800 20px Grandstander','700 20px Grandstander','20px "Luckiest Guy"','20px "Berkshire Swash"','20px Creepster'].map(function(f){return document.fonts.load(f);})).catch(function(){}).then(function(){FONTS=true;}):Promise.resolve();
+var FONTS=false,fontsReady=document.fonts&&document.fonts.load?Promise.all(['400 20px Andika','700 20px Andika','800 20px Grandstander','700 20px Grandstander','20px "Luckiest Guy"','20px "Berkshire Swash"','20px Creepster','20px "Passion One"','20px "Young Serif"'].map(function(f){return document.fonts.load(f);})).catch(function(){}).then(function(){FONTS=true;}):Promise.resolve();
 /* ---- saved on this device only ---- */
 var KEY='croydon.library.v1',S;
 try{S=JSON.parse(localStorage.getItem(KEY));}catch(e){}
@@ -39,12 +45,14 @@ var view='home';
 function bookBtn(b,extra){var m=me(),p=m.pos[b.id],pc=p?(p.of?p.w/p.of:p/((b.pages?b.pages.length:20)+5)):0;
  return '<button class="bk" data-book="'+b.id+'" aria-label="'+esc(b.title)+'"><img src="covers/'+b.id+'.jpg" alt="" loading="lazy" decoding="async" draggable="false">'+(kept(b.id)?RIB:'')+(b.isNew&&!p&&!m.done[b.id]?'<span class="new">New</span>':'')+(m.done[b.id]?SEAL:(extra&&p?'<span class="prog"><i style="width:'+Math.round(pc*100)+'%"></i></span>':''))+'</button>';}
 function grid(l,x){var n=innerWidth<=700?3:innerHeight>innerWidth?4:5,pad=(n-l.length%n)%n;return '<div class="grid">'+l.map(function(b){return '<div class="cell">'+bookBtn(b,x)+'</div>';}).join('')+new Array(pad+1).join('<div class="cell"></div>')+'</div>';}
-function desk(){var m=me();return '<header class="desk"><div class="inky">'+Art.portrait(INKY,'joy')+'</div><h1>Croydon Library</h1><button class="pick" data-act="pick">Pick one for me</button><div class="sp"></div><div class="tabs" role="tablist"><button role="tab" data-view="home" aria-selected="'+(view!=='mine')+'">All books</button><button role="tab" data-view="mine" aria-selected="'+(view==='mine')+'">My Books</button></div><button class="who" data-act="cards" aria-label="Library cards. Reading now: '+esc(m.name||'Reader')+'"><i class="face">'+faceSvg(m.face)+'</i><span>'+esc(m.name||'Reader')+'</span></button></header>';}
+function desk(){var m=me();return '<header class="desk"><div class="inky">'+Art.portrait(INKY,'joy')+'</div><h1>Croydon Library</h1><button class="pick" data-act="pick">Pick one for me</button><div class="sp"></div><div class="tabs" role="tablist"><button role="tab" data-view="home" aria-selected="'+(view!=='mine'&&floor==='home')+'">Stories</button><button role="tab" data-view="true" aria-selected="'+(view!=='mine'&&floor==='true')+'">True Books</button><button role="tab" data-view="mine" aria-selected="'+(view==='mine')+'">My Books</button></div><button class="who" data-act="cards" aria-label="Library cards. Reading now: '+esc(m.name||'Reader')+'"><i class="face">'+faceSvg(m.face)+'</i><span>'+esc(m.name||'Reader')+'</span></button></header>';}
 var MASCOT={funny:['super-sock','sock','brave'],magic:['bubble-dragon','em','joy'],life:['first-day','rosie','joy'],spooky:['funny-bone','rat','laugh']};
-function mascot(g){return g==='chapter'?Art.portrait({th:'book',col:'#E5484D',glasses:1},'proud'):Art.portrait(by[MASCOT[g][0]].cast[MASCOT[g][1]],MASCOT[g][2]);}
-function home(){return '<div class="home">'+SHELVES.map(function(g){var l=list(g);
+var BADGE={animals:['lion',-180,-215,370,240,'#8ED08A'],space:['pl',-95,-62,190,124,'#1B2450','saturn'],people:['stovepipe',-95,-92,190,160,'#F4C98B'],history:['liberty',-85,-345,190,240,'#9CC3E6'],novel:['quill',-92,-105,190,190,'#E9DFC6']};
+function badge(g){var a=BADGE[g];return '<svg viewBox="'+a.slice(1,5).join(' ')+'">'+(Art.setInk('#24303C',g==='animals'||g==='history'?3.4:2.6),Art.kit.PR[a[0]](a[6]))+'</svg>';}
+function mascot(g){return BADGE[g]?badge(g): g==='chapter'?Art.portrait({th:'book',col:'#E5484D',glasses:1},'proud'):Art.portrait(by[MASCOT[g][0]].cast[MASCOT[g][1]],MASCOT[g][2]);}
+function home(){return '<div class="home">'+FLOORS[floor].map(function(g){var l=list(g);
  return '<section class="bay '+g+'"><button class="sign" data-view="'+g+'" aria-label="See all '+GEN[g].name+' books"><span class="who2">'+mascot(g)+'</span><b>'+GEN[g].name+'</b><small>See all '+l.length+'</small></button><div class="row" data-row="'+g+'">'+l.map(function(b){return bookBtn(b,1);}).join('')+'</div><div class="plank"></div></section>';}).join('')+'</div>';}
-function hall(g){return '<div class="hall '+g+'"><button class="backbtn" data-view="home">'+ic('back')+'All books</button><h2>'+GEN[g].long+'</h2>'+grid(list(g),1)+'</div>';}
+function hall(g){return '<div class="hall '+g+'"><button class="backbtn" data-view="'+floor+'">'+ic('back')+(floor==='true'?'True Books':'Stories')+'</button><h2>'+GEN[g].long+'</h2>'+grid(list(g),1)+'</div>';}
 function mine(){var m=me(),go=Object.keys(m.pos).filter(function(id){return by[id]&&!m.done[id];}).map(function(id){return by[id];}),ke=m.kept.map(function(id){return by[id];}).filter(Boolean),fin=Object.keys(m.done).filter(function(id){return by[id];}),dn=fin.filter(function(id){return !kept(id);}).map(function(id){return by[id];});
  var h='<div class="hall mine"><h2>'+(m.name?esc(m.name)+'\u2019s books':'My Books')+'</h2>'+(fin.length?'<p class="tally">Finished '+fin.length+' of '+B.length+'</p>':'');
  if(!go.length&&!ke.length&&!fin.length)h+='<div class="empty">'+Art.portrait(INKY,'think')+'<div>Your shelf is empty. Open any book and tap <b>Keep this book</b>, and it will wait for you here.</div></div>';
@@ -54,22 +62,23 @@ function mine(){var m=me(),go=Object.keys(m.pos).filter(function(id){return by[i
  return h+'</div>';}
 var scr={};
 function render(){var r=$('.room'),rows=document.querySelectorAll('.row');if(r)scr[r.dataset.v]=r.scrollTop;rows.forEach(function(x){scr['r'+x.dataset.row]=x.scrollLeft;});
- $('#app').innerHTML=desk()+'<main class="room" data-v="'+view+'">'+(view==='home'?home():view==='mine'?mine():hall(view))+'</main>';
+ $('#app').innerHTML=desk()+'<main class="room" data-v="'+view+'">'+(FLOORS[view]?home():view==='mine'?mine():hall(view))+'</main>';
  $('.room').scrollTop=scr[view]||0;document.querySelectorAll('.row').forEach(function(x){x.scrollLeft=scr['r'+x.dataset.row]||0;});}
 $('#app').addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
  if(t.dataset.book)return detail(t.dataset.book);
- if(t.dataset.view){view=t.dataset.view;scr[view]=view==='home'?scr.home:0;return render();}
+ if(t.dataset.view){view=t.dataset.view;if(FLOORS[view])floor=view;scr[view]=FLOORS[view]?scr[view]:0;return render();}
  if(t.dataset.act==='cards')return cards();
- if(t.dataset.act==='pick'){var l=B.filter(function(b){return !me().done[b.id]&&!(b.scare>2);});if(!l.length)l=B;detail(l[Math.floor(Math.random()*l.length)].id);}});
+ if(t.dataset.act==='pick'){var on=B.filter(function(b){return fact(b)===(floor==='true');}),l=on.filter(function(b){return !me().done[b.id]&&!(b.scare>2);});if(!l.length)l=on;detail(l[Math.floor(Math.random()*l.length)].id);}});
 var tt;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('up');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('up');},1700);}
 
 /* ---- pages ---- */
 function star1(b){var k=Object.keys(b.cast)[0];return b.cast[k];}
 function barcode(id){var o='',x=4,s=0,i;for(i=0;i<id.length;i++)s+=id.charCodeAt(i)*(i+3);for(i=0;i<26;i++){s=(s*73+41)%997;var w=1+s%3;o+='<rect x="'+x+'" y="4" width="'+w+'" height="30"/>';x+=w+1+(s%2);}return '<svg viewBox="0 0 96 38" aria-hidden="true"><rect width="96" height="38" rx="3" fill="#fff"/>'+o+'</svg>';}
 function light(c){return parseInt(c.substr(1,2),16)*.3+parseInt(c.substr(3,2),16)*.59+parseInt(c.substr(5,2),16)*.11>150;}
+function mini(b){if(star1(b))return Art.portrait(star1(b),'wink');return '<svg viewBox="'+((b.crop||100)+30)+' 30 540 540" preserveAspectRatio="xMidYMid slice" class="rnd">'+Art.scene(b.cover,{},b.genre)+'</svg>';}
 function backHtml(b){var c=Art.col(b.color);
- return '<div class="bc" style="background:'+c+';color:'+(light(c)?'#221B2E':'#fff')+'"><div class="bl">'+esc(b.blurb)+'</div><div class="mini">'+Art.portrait(star1(b),'wink')+'</div><div class="ft"><div>'+(b.series?'A '+esc(b.series)+' book<br>':'')+'Croydon Library<br>'+(b.scare?'Scare level '+b.scare+' of 3<br>':'')+'About '+minutes(b)+' minutes</div>'+barcode(b.id)+'</div></div>';}
-function spans(t,k){return t.split(' ').map(function(w){return '<span data-w="'+(k++)+'">'+esc(w)+'</span>';}).join(' ');}
+ return '<div class="bc" style="background:'+c+';color:'+(light(c)?'#221B2E':'#fff')+'"><div class="bl">'+esc(b.blurb)+'</div><div class="mini">'+mini(b)+'</div><div class="ft"><div>'+(b.series?'A '+esc(b.series)+' book<br>':'')+'Croydon Library<br>'+(b.scare?'Scare level '+b.scare+' of 3<br>':'')+'About '+minutes(b)+' minutes</div>'+barcode(b.id)+'</div></div>';}
+function spans(t,k){return t.split(' ').map(function(w){return '<span data-w="'+(k++)+'">'+esc(w).replace(/\*(.+)\*/,'<em>$1</em>')+'</span>';}).join(' ');}
 function blocks(d,live,b){var k=0;return d.blocks.map(function(x){
   if(x.art)return '<div class="art">'+(live?Art.svg(Art.scene(x.art,b.cast,b.genre)):'')+'</div>';
   if(x.v)return '<div class="vig" style="height:'+x.s+'px">'+(live?Art.portrait(b.cast[x.v],x.e):'')+'</div>';
@@ -81,7 +90,7 @@ function pour(b){var M=$('#measure'),f=Math.max(13,Math.min(R.w*.043,30)*S.size)
  var fl=$('.flow',M),cur;function over(){return fl.scrollHeight>fl.clientHeight+1;}
  function fresh(ch){cur={t:'prose',ch:ch,blocks:[],w0:w};out.push(cur);}
  function put(x){cur.blocks.push(x);fl.innerHTML=blocks(cur,false,b);if(!over())return true;cur.blocks.pop();return false;}
- b.chapters.forEach(function(c,ci){fresh(ci);put({art:c.art});put({h:c.t,n:ci+1});
+ b.chapters.forEach(function(c,ci){fresh(ci);if(c.art)put({art:c.art});put({h:c.t,n:ci+1});
   c.text.split(/\n\s*\n/).forEach(function(q){q=q.trim();var a=q.match(/^\[\[([\s\S]*)\]\]$/);
    if(a){if(!put({art:a[1]})){fresh(ci);put({art:a[1]});}return;}
    var ws=q.split(/\s+/),cont=false;
@@ -90,20 +99,35 @@ function pour(b){var M=$('#measure'),f=Math.max(13,Math.min(R.w*.043,30)*S.size)
     if(lo>=6||(!cur.blocks.length&&lo>0)){if(ws.length-lo<3)lo=Math.max(1,ws.length-3);cur.blocks.push({p:ws.slice(0,lo).join(' '),cont:cont});w+=lo;ws=ws.slice(lo);cont=true;}
     else if(!cur.blocks.length){cur.blocks.push({p:ws.join(' '),cont:cont});w+=ws.length;break;}
     fresh(ci);}});
+  /* never leave a page with just one lonely line: bring the paragraph before it along */
+  var pv=out[out.length-2],words=function(bl){return bl.reduce(function(n,x){return n+(x.p?x.p.split(' ').length:0);},0);};
+  if(pv&&pv.ch===ci&&!cur.blocks.some(function(x){return x.art;})&&words(cur.blocks)<26&&pv.blocks.length>3&&pv.blocks[pv.blocks.length-1].p){
+   var was=cur.blocks.slice(),mv=pv.blocks[pv.blocks.length-1],nw=was.slice();if(nw[0]&&nw[0].cont)nw[0]={p:mv.p+' '+nw[0].p,cont:mv.cont};else nw.unshift(mv);
+   cur.blocks=nw;fl.innerHTML=blocks(cur,false,b);if(over())cur.blocks=was;else{pv.blocks.pop();cur.w0-=mv.p.split(' ').length;}}
   /* a small drawing fills the space when a chapter ends near the top of a page */
-  fl.innerHTML=blocks(cur,false,b);var last=fl.lastElementChild,free=fl.clientHeight-(last.offsetTop+last.offsetHeight),ks=Object.keys(b.cast);if(free>R.w*.34)cur.blocks.push({v:ks[ci%ks.length],e:['happy','wow','think','smile'][ci%4],s:Math.floor(Math.min(free-R.w*.07,R.w*.62))});});
+  fl.innerHTML=blocks(cur,false,b);var last=fl.lastElementChild,free=fl.clientHeight-(last.offsetTop+last.offsetHeight),ks=Object.keys(b.cast);if(ks.length&&free>R.w*.34)cur.blocks.push({v:ks[ci%ks.length],e:['happy','wow','think','smile'][ci%4],s:Math.floor(Math.min(free-R.w*.07,R.w*.62))});});
  M.innerHTML='';R.words=w;return out;}
 function planFor(b){var p=[{t:'cover'},{t:'plate'},{t:'title'}];
- if(b.chapters){var pr=pour(b);p.push({t:'toc'});p=p.concat(pr);if(pr.length%2===0)p.push({t:'cast'});}
+ if(b.chapters){var pr=pour(b);p.push({t:'toc'});p=p.concat(pr);if(pr.length%2===0)p.push({t:star1(b)?'cast':'draw'});}
  else b.pages.forEach(function(x,i){p.push({t:'pic',p:x,i:i});});
- return p.concat([{t:'talk'},{t:'fin'},{t:'back'}]);}
+ return p.concat([{t:fact(b)?'quiz':'talk'},{t:'fin'},{t:'back'}]);}
+function factHtml(p){var k=p[1].split(' ').length,n=p[2].split(' ').length;return '<div class="fx"><h5>'+spans(p[1],0)+'</h5><p>'+spans(p[2],k)+'</p>'+(p[3]?'<div class="dyk"><b>Did you know?</b> '+spans(p[3],k+n+3)+'</div>':'')+'</div>';}
+/* answers sit in a steady but mixed-up order, so the right one is never always first */
+function mix3(b,q){var s=q*5+b.id.length+b.id.charCodeAt(3)+b.id.charCodeAt(b.id.length-1);return [[0,1,2],[2,0,1],[1,2,0],[0,2,1],[2,1,0],[1,0,2]][s%6];}
+function quizHtml(b){var got=R.qz||{};return '<div class="wd"><b>'+esc(b.word[0])+'</b> '+esc(b.word[1])+'</div><h5>What do you remember?</h5>'+b.quiz.map(function(q,i){var g=got[i]||{};return '<div class="q"><p>'+esc(q[0])+'</p><div>'+mix3(b,i).map(function(a){return '<button data-q="'+i+'" data-v="'+a+'" class="'+(g[a]?(a===q[2]?'yes':'no'):'')+'">'+esc(q[1][a])+'</button>';}).join('')+'</div></div>';}).join('')+'<div class="qs" role="status">'+qSay(b)+'</div>';}
+function qSay(b){var got=R.qz||{},r=0,m=0;b.quiz.forEach(function(q,i){var g=got[i]||{};if(g[q[2]])r++;[0,1,2].forEach(function(a){if(g[a]&&a!==q[2])m++;});});return r===b.quiz.length?(m?'You got there. All three are right!':'Three out of three. You\u2019re an expert!'):m||r?(r+' right so far'):'Tap an answer.';}
+function answer(t){var b=R.b,i=+t.dataset.q,a=+t.dataset.v,q=b.quiz[i];R.qz=R.qz||{};var g=R.qz[i]=R.qz[i]||{};if(g[q[2]])return;g[a]=1;t.className=a===q[2]?'yes now':'no now';$('.qs',t.closest('.page')).textContent=qSay(b);}
 function pageInner(b,i){var d=R.plan[i],c=Art.col(b.color);
  if(d.t==='cover')return ['cov',Art.cover(b)];
  if(d.t==='plate')return ['plate" style="background:'+Art.lt(c,.25),'<div class="lab">'+Art.portrait(INKY,'calm')+'This book lives at<b>Croydon Library</b>'+(me().name?'Borrowed by '+esc(me().name):'Please turn the pages gently')+'</div>'];
+ if(d.t==='title'&&b.genre==='novel')return ['ttl txt','<h4>'+esc(b.title)+'</h4><p>Written by<br>Claude for Croydon Library</p>'];
  if(d.t==='title')return ['ttl txt','<h4>'+esc(b.title)+'</h4><div class="pic"><svg viewBox="'+((b.crop||100)+30)+' 20 540 540" preserveAspectRatio="xMidYMid slice">'+Art.scene(b.cover,b.cast,b.genre)+'</svg></div><p>Written and illustrated by<br>Claude for Croydon Library</p>'];
  if(d.t==='toc')return ['toc txt','<h4>Chapters</h4>'+b.chapters.map(function(x,n){return '<button data-ch="'+n+'"><b>'+(n+1)+'</b><span>'+esc(x.t)+'</span></button>';}).join('')];
  if(d.t==='cast')return ['castpg txt','<h4>In this story</h4><div>'+Object.keys(b.cast).slice(0,6).map(function(k){return Art.portrait(b.cast[k],'happy');}).join('')+'</div>'];
+ if(d.t==='draw')return ['talk txt','<div><h5>You made the pictures</h5><p>There are no drawings in this book, because you made them all in your head.</p><p>Get some paper. Draw the part that you saw most clearly. Nobody else in the world saw it just the way you did.</p></div>'];
+ if(d.t==='quiz')return ['quiz txt',quizHtml(b)];
  if(d.t==='prose')return ['txt prose','<div class="flow">'+blocks(d,true,b)+'</div><div class="num">'+(i-3)+'</div>'];
+ if(d.t==='pic'&&fact(b))return ['txt','<div class="art">'+Art.svg(Art.scene(d.p[0],{},b.genre),0,'role="img" aria-label="Picture for '+esc(d.p[1])+'"')+'</div><div class="words">'+factHtml(d.p)+'</div><div class="num">'+(d.i+1)+'</div>'];
  if(d.t==='pic'){var p=d.p;return ['txt','<div class="art">'+Art.svg(Art.scene(p[0],b.cast,b.genre),0,'role="img" aria-label="Picture for page '+(d.i+1)+'"')+'</div><div class="words"><p>'+spans(p[1],0)+'</p></div><div class="num">'+(d.i+1)+'</div>'];}
  if(d.t==='talk')return ['talk txt','<div class="wd"><b>'+esc(b.word[0])+'</b><br>'+esc(b.word[1])+'</div><div><h5>Let\u2019s talk about it</h5>'+b.ask.map(function(q){return '<p>'+esc(q)+'</p>';}).join('')+'</div>'];
  if(d.t==='fin')return ['fin txt','<h4>The End</h4><div class="slip" data-slip>Croydon Library<i></i><i></i><i></i><i></i><div class="ink">FINISHED<br><span></span></div></div>'];
@@ -115,7 +139,7 @@ function detail(id){var b=by[id],m=me(),W=innerWidth,H=innerHeight,port=H>W,h=po
  var sib=b.series?B.filter(function(x){return x.series===b.series&&x.id!==id;}):[];
  D.style.background=GEN[b.genre].bg;D.hidden=false;
  var p=m.pos[id],cont=p&&!m.done[id];
- D.innerHTML='<button class="x" data-a="x" aria-label="Back to the shelves">'+ic('x')+'</button><div class="turn" style="width:'+w+'px;height:'+h+'px" role="img" aria-label="Cover of '+esc(b.title)+'"><div class="solid"><div><img src="covers/'+id+'.jpg" alt="" draggable="false"></div><div class="bk2 page" style="--u:'+w/100+'px;position:absolute">'+backHtml(b)+'</div></div></div><div class="acts"><p class="facts">'+(b.chapters?'Chapter book, '+b.chapters.length+' chapters':b.pages.length>14?'Extra-long picture book':'Picture book')+', about '+minutes(b)+' minutes'+(b.scare?'<br>'+ghosts(b.scare)+SCARE[b.scare]:'')+'</p><button class="big go" data-a="read">'+ic('book')+(cont?'Keep reading':m.done[id]?'Read it again':'Read it')+'</button><button class="big'+(kept(id)?' on':'')+'" data-a="keep"></button><button class="big" data-a="flip">'+ic('flip')+'<span>See the back</span></button>'+(sib.length?'<p>More '+esc(b.series)+' books</p><div class="sibs">'+sib.map(function(s){return '<button data-sib="'+s.id+'" aria-label="'+esc(s.title)+'"><img src="covers/'+s.id+'.jpg" alt=""></button>';}).join('')+'</div>':'')+'</div>';
+ D.innerHTML='<button class="x" data-a="x" aria-label="Back to the shelves">'+ic('x')+'</button><div class="turn" style="width:'+w+'px;height:'+h+'px" role="img" aria-label="Cover of '+esc(b.title)+'"><div class="solid"><div><img src="covers/'+id+'.jpg" alt="" draggable="false"></div><div class="bk2 page" style="--u:'+w/100+'px;position:absolute">'+backHtml(b)+'</div></div></div><div class="acts"><p class="facts">'+(fact(b)?'True book with a quiz':b.genre==='novel'?'Novel, '+b.chapters.length+' chapters, no pictures':b.chapters?'Chapter book, '+b.chapters.length+' chapters':b.pages.length>14?'Extra-long picture book':'Picture book')+', about '+minutes(b)+' minutes'+(b.scare?'<br>'+ghosts(b.scare)+SCARE[b.scare]:'')+'</p><button class="big go" data-a="read">'+ic('book')+(cont?'Keep reading':m.done[id]?'Read it again':'Read it')+'</button><button class="big'+(kept(id)?' on':'')+'" data-a="keep"></button><button class="big" data-a="flip">'+ic('flip')+'<span>See the back</span></button>'+(sib.length?'<p>More '+esc(b.series)+' books</p><div class="sibs">'+sib.map(function(s){return '<button data-sib="'+s.id+'" aria-label="'+esc(s.title)+'"><img src="covers/'+s.id+'.jpg" alt=""></button>';}).join('')+'</div>':'')+'</div>';
  var so=$('.solid',D),kb=$('[data-a=keep]',D);
  function lab(){kb.className='big'+(kept(id)?' on':'');kb.innerHTML=ic('ribbon',kept(id))+(kept(id)?'In My Books':'Keep this book');}lab();
  function set(r){so.style.transform='rotateY('+r+'deg)';}
@@ -140,6 +164,7 @@ function read(id,at){var b=by[id];Rd.hidden=false;Rd.className='g-'+b.genre;Rd.s
  layout();var q0=R;if(!FONTS)fontsReady.then(function(){if(R===q0&&!R.busy&&!F)layout();});
  var st=$('.stage',Rd);st.onpointerdown=down;st.onpointermove=move;st.onpointerup=st.onpointercancel=up;
  Rd.onclick=function(e){var t=e.target.closest('button');if(!t)return;var a=t.dataset.a;
+  if(t.dataset.q&&e.detail===0)return answer(t);
   if(a==='x')return closeBook();
   if(a==='keep'){toggleKeep(id);t.innerHTML=ic('ribbon',kept(id));}
   if(a==='size'){S.size=S.size>=1.3?.85:S.size>=1?1.3:1;save();R.el={};R.font=0;layout();toast(S.size>1?'Big words':S.size<1?'Small words':'Medium words');}
@@ -158,12 +183,13 @@ function Lp(p){return R.dbl?2*p-1:null;}function Rp(p){return R.dbl?2*p:p;}
 function fit(){if(R.font)return R.font;var M=$('#measure'),f=Math.min(R.w*.048,31)*S.size,b=R.b;M.className='g-'+b.genre;
  M.innerHTML='<div class="page txt" style="position:relative;width:'+R.w+'px;height:'+R.h+'px;--u:'+R.w/100+'px"><div class="words"><p></p></div></div>';
  var w=$('.words',M),p=$('p',M),cs=getComputedStyle(w),room=w.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+ if(fact(b)){var box=$('.words',M);b.pages.forEach(function(x){box.innerHTML=factHtml(x);var q=box.firstChild;q.style.fontSize=f+'px';while(q.offsetHeight>room&&f>11){f-=.5;q.style.fontSize=f+'px';}});M.innerHTML='';return R.font=f;}
  var long=b.pages.map(function(x){return x[1];}).sort(function(a,c){return c.length-a.length;}).slice(0,3);
  long.forEach(function(t){p.textContent=t;p.style.fontSize=f+'px';while(p.offsetHeight>room&&f>11){f-=.5;p.style.fontSize=f+'px';}});
  M.innerHTML='';return R.font=f;}
 function pgv(){return R.b.chapters?R.font:0;}
 function pg(i,side){if(i==null||i<0||i>=R.n)return null;var e=R.el[i];
- if(!e){var q=pageInner(R.b,i);e=document.createElement('div');e.innerHTML='<div class="page '+q[0]+'">'+q[1]+'</div>';e=e.firstChild;e.style.setProperty('--u',R.w/100+'px');var p=$('.words p',e);if(p)p.style.fontSize=fit()+'px';if(pgv())e.style.setProperty('--f',R.font+'px');
+ if(!e){var q=pageInner(R.b,i);e=document.createElement('div');e.innerHTML='<div class="page '+q[0]+'">'+q[1]+'</div>';e=e.firstChild;e.style.setProperty('--u',R.w/100+'px');var p=$('.fx',e)||$('.words p',e);if(p)p.style.fontSize=fit()+'px';if(pgv())e.style.setProperty('--f',R.font+'px');
   var sl=$('[data-slip]',e);if(sl){var d=me().done[R.b.id];if(d){sl.classList.add('done');$('span',sl).textContent=d;}}
   R.el[i]=e;}
  e.classList.remove('l','r','s');e.classList.add(!R.dbl?'s':side);return e;}
@@ -203,7 +229,8 @@ function move(e){if(!dn||!R)return;var dx=e.clientX-dn.x;dn.v=.7*dn.v+.3*(e.clie
  var w=R.dbl?R.w*1.7:R.w*1.05;turnTo(F,Math.max(0,Math.min(1,-dx*F.dir/w)));}
 function up(e){if(!dn||!R)return;var d=dn;dn=null;
  if(F){var fast=-d.v*F.dir>3;var back=-d.v*F.dir<-3;finish(F,!back&&(fast||F.p>.28),null);return;}
- if(performance.now()-d.t<500){var hit=document.elementFromPoint(e.clientX,e.clientY),cb=hit&&hit.closest&&hit.closest('[data-ch]');
+ if(performance.now()-d.t<500){var hit=document.elementFromPoint(e.clientX,e.clientY),qb=hit&&hit.closest&&hit.closest('[data-q]'),cb=hit&&hit.closest&&hit.closest('[data-ch]');
+  if(qb)return answer(qb);if(hit&&hit.closest&&hit.closest('.q'))return;
   if(cb){var k=+cb.dataset.ch,ix=0;while(!(R.plan[ix].t==='prose'&&R.plan[ix].ch===k))ix++;var tp=R.dbl?Math.floor((ix+1)/2):ix;if(tp===R.pos)return;if(window.speechSynthesis)speechSynthesis.cancel();return go(tp>R.pos?1:-1,null,tp);}
   var r=$('.stage',Rd).getBoundingClientRect(),x=(e.clientX-r.left)/r.width;if(window.speechSynthesis)speechSynthesis.cancel();go(x<.3?-1:1);}}
 addEventListener('keydown',function(e){if(!R||R.busy)return;if(e.key==='ArrowRight'||e.key===' ')go(1);if(e.key==='ArrowLeft')go(-1);if(e.key==='Escape')closeBook();});
@@ -215,7 +242,7 @@ function voice(){var v=speechSynthesis.getVoices().filter(function(x){return /^e
 function startTalk(){if(!window.speechSynthesis)return toast('This device can\u2019t read aloud');talking=true;btn();speak();}
 function hush(){talking=false;tok++;if(window.speechSynthesis)speechSynthesis.cancel();document.querySelectorAll('.hl').forEach(function(x){x.classList.remove('hl');});btn();}
 function btn(){var t=$('[data-a=say]',Rd);if(t){t.className=talking?'on':'';t.innerHTML=ic(talking?'stop':'say')+'<span>'+(talking?'Stop reading':'Read to me')+'</span>';}}
-function sayText(i){var b=R.b,d=R.plan[i];if(d.t==='cover')return b.title;if(d.t==='pic')return d.p[1];if(d.t==='prose')return d.blocks.filter(function(x){return x.p;}).map(function(x){return x.p;}).join(' ');if(d.t==='talk')return b.word[0]+'. '+b.word[1]+' Let\u2019s talk about it. '+b.ask.join(' ');if(d.t==='fin')return 'The end.';return '';}
+function sayText(i){var b=R.b,d=R.plan[i];if(d.t==='cover')return b.title;if(d.t==='pic')return fact(b)?factText(d.p):d.p[1];if(d.t==='quiz')return b.word[0]+'. '+b.word[1]+' What do you remember? '+b.quiz.map(function(q,i){return q[0]+' '+mix3(b,i).map(function(a){return q[1][a];}).join(', or ')+'?';}).join(' ');if(d.t==='draw')return 'You made the pictures. Draw the part that you saw most clearly.';if(d.t==='prose')return d.blocks.filter(function(x){return x.p;}).map(function(x){return plain(x.p);}).join(' ');if(d.t==='talk')return b.word[0]+'. '+b.word[1]+' Let\u2019s talk about it. '+b.ask.join(' ');if(d.t==='fin')return 'The end.';return '';}
 function speak(){if(!talking||!R)return;var my=++tok;speechSynthesis.cancel();var q=(R.dbl?[2*R.pos-1,2*R.pos]:[R.pos]).filter(function(i){return i>=0&&i<R.n&&sayText(i);});
  (function next(){if(my!==tok||!R||!talking)return;
   if(!q.length){if(R.pos>=maxPos()||(R.dbl?2*R.pos:R.pos)>=R.n-2)return hush();return go(1,function(){setTimeout(function(){if(talking&&my===tok)speak();},250);});}

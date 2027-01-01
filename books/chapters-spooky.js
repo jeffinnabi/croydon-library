@@ -1,5 +1,5 @@
 (window.BOOKS=window.BOOKS||[]).push(
-{id:'ch-werewolf',title:'The Werewolf of Willow Creek',genre:'spooky',scare:2,isNew:1,color:'#2F4858',
+{id:'ch-werewolf',title:'The Werewolf of Willow Creek',genre:'spooky',scare:2,color:'#2F4858',
 blurb:`Something is howling in Willow Creek. There are paw prints as big as dinner plates, and somebody has eaten eleven pounds of sausages. Desmond Pike is going to catch the werewolf. He has a plan, a notebook, and a best friend named Ivy. He has no idea how close he already is.`,
 word:['evidence','Facts and clues that help prove what really happened.'],
 ask:['When did you first guess the truth? Which clue gave it away?','Mrs. Vane says being a wolf isn\'t good or bad. What do you think she means?','Desmond was frightened of himself for a while. What helped?'],
@@ -189,7 +189,7 @@ CASE CLOSED, it said. And then, lower down: P.S. YOU OWE MR. HOBB FOR ELEVEN POU
 
 He paid it all back, a dollar a week. These days, when somebody gets lost in Willow Creek, the police ring the Pikes' house first. And on the night of the full moon, if you live by the woods, you'll hear them: one old howl, one young one, and in between them, quite badly, a girl who's just joining in.`}
 ]},
-{id:'ch-hotel',title:'Room 13 at the Hotel Grimsby',genre:'spooky',scare:3,isNew:1,color:'#6E2432',
+{id:'ch-hotel',title:'Room 13 at the Hotel Grimsby',genre:'spooky',scare:3,color:'#6E2432',
 blurb:`There's no Room 13 at the Hotel Grimsby. The numbers go from twelve to fourteen, and nobody will say why. But at midnight, the old elevator moves by itself. And when Mabel looks inside, there's a boy in a red uniform, and he's been waiting a very long time.`,
 word:['bellhop','A person who carries the bags and runs errands for guests in a hotel.'],
 ask:['Why did the same night keep happening over and over?','What made Mabel go back, even though she was frightened?','Is there anything you\'ve been putting off saying to someone?'],

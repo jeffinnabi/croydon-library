@@ -1,5 +1,5 @@
 (window.BOOKS=window.BOOKS||[]).push(
-{id:'funny-bone',title:'The Skeleton Who Lost His Funny Bone',genre:'spooky',scare:1,isNew:1,color:'#F2A03D',
+{id:'funny-bone',title:'The Skeleton Who Lost His Funny Bone',genre:'spooky',scare:1,color:'#F2A03D',
 blurb:`Every night, Mr. Rattle tells jokes in the graveyard, and everybody laughs until their heads fall off. Then one evening, he opens his mouth, and nothing is funny any more. Something is missing. Something small and bony.`,
 word:['humerus','The long bone in your upper arm. The "funny bone" is the tingly spot at its end.'],
 ask:['Why did Biscuit take the bone? Did he mean to be bad?','Who makes you laugh when you feel empty inside?'],
@@ -19,7 +19,7 @@ pages:[
 ['graveyard|rat cheer wow 400 s1.15|kid cheer laugh 180|dog stand joy 640|!CLICK! 430,90 1 yellow|*sparkle 520,330 1',`Click. In it went. Mr. Rattle wiggled his arm. He felt a tingle. It went up through his shoulder and round his ribs, and it came out at his teeth. "I say," said Mr. Rattle. "I don't feel quite like myself. I feel..." He looked at the drool on his elbow. "...a little DOG-TIRED."`],
 ['graveyard|rat shrug laugh 400|kid sitcheer laugh 180|dog stand joy 590,570|boo cheer laugh 700|vam cheer laugh 90 s.95|*lights 400,50 1|@420,110 What do you call a dog who finds bones? HUMERUS!',`They laughed so hard that Vladimir turned back into himself. Now the girl comes on Thursdays, when she's done her homework. She brings Biscuit, on a leash. She brings a bag of bones from the butcher, so that nobody gets any ideas. And when somebody in the graveyard feels a bit empty, Mr. Rattle sits down with them. "Don't worry," he says. "We'll find it. Somebody's probably chewing on it."`]
 ]},
-{id:'werewolf-play',title:'The Werewolf in the School Play',genre:'spooky',scare:1,isNew:1,color:'#6B4FA0',
+{id:'werewolf-play',title:'The Werewolf in the School Play',genre:'spooky',scare:1,color:'#6B4FA0',
 blurb:`Wilf has a hairy secret. When the moon is full, so is his face. Now he's got the biggest part in the school play, and guess what will be shining over the stage on opening night?`,
 word:['transform','To change into something very different.'],
 ask:['What did Wilf think would happen if people knew? What did happen?','Is there something about you that you\'ve been nervous to share?'],
@@ -39,7 +39,7 @@ pages:[
 ['stage|wolf cheer joy 300|june cheer joy 460|mr cheer cry 640|*confetti 400,140 1|*flower 190,500 1 red|*flower 560,520 1|@640,90 The COSTUME! How did you DO it?',`They all stood up. They stamped, they roared, they threw flowers. "The COSTUME!" wept Mr. Dudley. "The TAIL! How did you DO it?" Wilf looked at his paws. He thought of Peru. He thought about his twenty-eight days. Then he took a big breath. "It's not a costume, Mr. Dudley," he said.`],
 ['playground night|wolf jump joy 400,500|june cheer joy 230|mawolf wave love 620|!AWOOO! 400,110 1 yellow',`There was some fainting, but not very much. By Monday, people had mostly got used to it. A boy named Carl said that his aunt was a mermaid. It turned out that lots of people had been keeping something behind a curtain. Now once a month there's a Full Moon Soccer Club. It starts at eight. Wilf's the goalie. Nobody gets anything past him, and nobody has to stay home.`]
 ]},
-{id:'third-knock',title:'Don\'t Answer the Third Knock',genre:'spooky',scare:3,isNew:1,color:'#1F3A40',
+{id:'third-knock',title:'Don\'t Answer the Third Knock',genre:'spooky',scare:3,color:'#1F3A40',
 blurb:`The cabin has just one rule. It's carved over the door. One knock is the wind. Two knocks is a neighbor. But if you ever hear a third knock, do not open the door. Tonight, it's raining. And somebody is knocking.`,
 word:['lantern','A lamp with a cover that you can carry in the dark.'],
 ask:['When did you start to guess who was knocking?','Rules can be made by people who didn\'t know the whole story. Can you think of one?'],
@@ -59,7 +59,7 @@ pages:[
 ['oldhall|girl sit smile 400|ida sit happy 240|ned sit happy 560|*campfire 400,580 .9|*sparkle 400,200 1.2|@400,130 Oh. It\'s so warm.',`They gave her the good chair. They told her their names. She held out her hands to the fire, and it shone right through them, all pink and gold. "I only wanted to get warm," said Clara. "I can go home now, I think." She got brighter and brighter, until it was hard to look at her. Then there was only an empty chair, with one wet leaf on the seat.`],
 ['forest|gus hold wow 260|ida point proud 450|ned stand proud 600|*signpost 700,480 1|*flowers 130,560 1|@260,90 A hundred years. And all she wanted was a fire.',`Uncle Gus came back at midnight, soaking wet. He listened to all of it. Then he sat down, and took off his hat, and didn't talk for some time. In the morning, he got out his knife. There are new words over the cabin door now, under the old ones. ONE IS THE WIND. TWO IS A FRIEND. THREE, ASK WHO IT IS. And there's always, always a light in the window.`]
 ]},
-{id:'sleepover-vampire',title:'Count Nibbleton\'s First Sleepover',genre:'spooky',scare:1,isNew:1,color:'#8E2340',
+{id:'sleepover-vampire',title:'Count Nibbleton\'s First Sleepover',genre:'spooky',scare:1,color:'#8E2340',
 blurb:`Nico is a very small vampire with a very big problem. He's been invited to a sleepover. There will be garlic bread. There will be a mirror. And everyone will want to go to bed at NIGHT.`,
 word:['allergic','When your body can\'t handle a certain food or thing.'],
 ask:['How did Nico\'s friends make the sleepover work for him?','Have you ever had to explain that you need something different?'],
@@ -79,7 +79,7 @@ pages:[
 ['bedroom night|*bat 620,180 1.2|nico sit wow 440|ben sit sleepy 250|*heart 540,160 .6|@250,130 Want me to stay up with you?',`"You awake?" mumbled Ben. "I'm always awake," said Nico. Ben rubbed his eyes. "I'll stay up with you," he said. He lasted four minutes. But it was the nicest four minutes. And when Nico looked out of the window, there was a large, worried bat on the branch outside. It had a mustache. Nico waved. The bat pretended to be a leaf.`],
 ['oldhall|nico cheer joy 400|ben cheer laugh 220|tia cheer laugh 580|papa hold proud 720 s.95 +cake:.6|*lights 400,50 1|*bat 160,160 .8|@710,60 Welcome! NO GARLIC. NO PEANUTS. I checked TWICE.',`The next sleepover was on Bleak Hill. It began at midnight. There was a sign on the door, in curly red letters: NO GARLIC. NO PEANUTS. SPARE SHEETS IN THE CRYPT, NO QUESTIONS ASKED. They played sardines in the coffins. They slept all day, upside down, or tried to. And when the morning came, which was evening, nobody wanted to flap home.`]
 ]},
-{id:'lake-thing',title:'The Thing in Lantern Lake',genre:'spooky',scare:2,isNew:1,color:'#1F5F63',
+{id:'lake-thing',title:'The Thing in Lantern Lake',genre:'spooky',scare:2,color:'#1F5F63',
 blurb:`Everybody at Camp Wobblewood knows about the Thing in the lake. It has a hundred teeth. It tips over boats. It took a camper's hat in 1982. Tonight, two best friends are out on the water, and something is swimming underneath them.`,
 word:['legend','An old story that people tell again and again. Parts of it may even be true.'],
 ask:['How did the story about the Thing get worse each time it was told?','Why did Pearl and Theo decide to keep the secret?'],
@@ -99,7 +99,7 @@ pages:[
 ['camp|cam gasp worry 560|pearl stand think 200|abe stand think 360|@560,80 Did you SEE something out there?|@280,120 ...',`"You're SOAKED!" cried Counselor Jo. "We were so worried! Did you see anything? Did you see IT?" All the campers held their breath. Abe looked at Pearl. Pearl looked at Abe. They thought about boats, and nets, and searchlights, and crowds of people with cameras. "Just a big fish," said Abe.`],
 ['lake night|ness stand joy 480,500 s1.05|baby stand joy 640,520|pearl wave love 180|abe wave love 310|*lantern 90,560 .9|*heart 360,160 .8|*cookie 380,560 .8',`They tell the story themselves now, when they're the oldest ones around the fire. They tell about the fog, and the bump, and the long, smooth back sliding by. But they've changed the ending. "And it was lonely," they say, "so if you ever see it, say hello." And every summer, on the last night, somebody leaves a new hat on the end of the dock. By morning, it has always gone.`]
 ]},
-{id:'scarecrow-moved',title:'The Scarecrow Moved',genre:'spooky',scare:3,isNew:1,color:'#B5651D',
+{id:'scarecrow-moved',title:'The Scarecrow Moved',genre:'spooky',scare:3,color:'#B5651D',
 blurb:`On Monday, the scarecrow was by the fence. On Tuesday, he was by the gate. Every morning, he's a little closer to the house. Hattie's the only one who has noticed. And tonight, his post is empty.`,
 word:['harvest','The time of year when crops are ripe and it\'s time to gather them in.'],
 ask:['What clues showed that the scarecrow wasn\'t trying to scare Hattie?','Why do we sometimes get scared before we have all the facts?'],
@@ -119,7 +119,7 @@ pages:[
 ['farm|hat sit sad 300|pa stand sad 520|*pumpkin 400,560 .9|*shoe 480,570 .7 brown|*leaf 620,540 1|@300,130 He came to warn us. And I was scared of him.',`In the morning, the storm was over, and everything sparkled. All the animals were safe. But there was nothing under the beams except an old coat, some straw, and a cracked pumpkin. "He came all that way," said Hattie. "And I put a chair against the door." Dad took off his hat. Then Hattie picked up the pumpkin. She tipped it. Something rattled. It was full of seeds.`],
 ['farm|*sprout 150,560 1|*pumpkin 250,560 .8|crow wave joy 420|hat hug love 590 <|pa cheer joy 720 s.95|lamb stand happy 120,520 <|*crow 430,180 .8|@420,110 Gooood morning, Hattie.',`They planted them by the new barn. They grew, and grew. The next September, Hattie cut the smile herself, and she made sure that it was a kind one. They don't put Mr. Gourd on a post any more. He's got a chair on the porch, with a good view of everything. And each morning, when Hattie comes down, he's in a slightly different place. "Morning, Mr. Gourd," she says. "See anything?"`]
 ]},
-{id:'extra-photo',title:'The Extra Person in the Photograph',genre:'spooky',scare:2,isNew:1,color:'#7A6A50',
+{id:'extra-photo',title:'The Extra Person in the Photograph',genre:'spooky',scare:2,color:'#7A6A50',
 blurb:`There are four people in Lena's family. There are four people on the porch. So why are there FIVE in the photograph? And why, each time Lena looks at it, is the fifth one standing somewhere new?`,
 word:['attic','The space right under the roof of a house. Good for boxes. Good for secrets.'],
 ask:['What did Walter want most of all?','If someone looked at a photo of you in 100 years, what would you want them to know?'],
@@ -139,7 +139,7 @@ pages:[
 ['living|*frame 400,300 2.6 #B9A98A|*photo 400,300 1.7 pale|lena hold love 190|sam cheer joy 620|*heart 400,120 .8',`It was the best picture that anybody in that family had ever taken. There was Mom, and there was Dad. There was Lena, and there was Sam. And right in the middle, as clear as day, was a boy in a stiff collar. He was laughing so hard that his eyes had closed. They looked at it every morning. He never moved again. He was just where he wanted to be.`],
 ['attic|lena wave happy 300|sam wave happy 460|*frame 640,250 1.5 #B9A98A|*box 620,540 1|*flowers 140,540 .9|@310,110 Night, Walter. Just in case.',`The attic is quiet these days. There's no more creaking, except for the ordinary kind. Mrs. Finch put a copy into the town book, on the page next to the other one. Someone wrote underneath it, in Lena's best handwriting: THE APPLEWHITES, AND FRIENDS. WALTER IS IN THE MIDDLE. And whenever anyone in Lena's house takes a photograph, they always leave a little space. You know. Just in case.`]
 ]},
-{id:'night-train',title:'The Midnight Train',genre:'spooky',scare:2,isNew:1,color:'#3B2F5E',
+{id:'night-train',title:'The Midnight Train',genre:'spooky',scare:2,color:'#3B2F5E',
 blurb:`There's no train at midnight. There hasn't been for fifty years. But Marcus can hear the whistle. And when the doors slide open, the conductor is a skeleton, and he already knows Marcus's name.`,
 word:['conductor','The person in charge of the passengers on a train.'],
 ask:['Why couldn\'t Marcus stay on the train?','What would you tell someone you miss, if you had one train ride with them?'],

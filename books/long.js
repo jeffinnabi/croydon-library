@@ -1,5 +1,5 @@
 (window.BOOKS=window.BOOKS||[]).push(
-{id:'long-sandwich',title:'King Bernard Builds a Sandwich',genre:'funny',isNew:1,color:'#E5484D',
+{id:'long-sandwich',title:'King Bernard Builds a Sandwich',genre:'funny',color:'#E5484D',
 blurb:`King Bernard is bored. He's SO bored that he decides to build the tallest sandwich in the universe. It goes past the castle. It goes past the clouds. And now there's just one thing missing: somebody to eat it with. An extra-long book for extra-big appetites.`,
 word:['towering','Extremely tall. So tall that it makes you dizzy.'],
 ask:['Why was the king really bored?','What would you put in YOUR sandwich? You have to list at least ten things.'],
@@ -23,7 +23,7 @@ pages:[
 ['hall|king sitcheer laugh 250|pip sit sly 450|mouse sitwave laugh 590|ali sitcheer laugh 710 s.7|*blocks 350,570 .7|@470,130 I win, sire.|@250,70 You DO? Oh, GOOD one!',`It took them nine days. At the end, there was a single pickle left, and they drew straws for it, and the mouse won. Then somebody got out a board game. Pip beat the king, fair and square. Everyone held their breath. The king went pink. He went purple. "You BEAT me!" he shouted. "That was FUN! Do it AGAIN!"`],
 ['castle|mouse cheer joy 90|king hips joy 230|pip point joy 410|gi cheer laugh 630|@410,120 So, sire. What about... SOUP?',`The long table is full now, every single night. People bring their own chairs. Some nights there's a lot of food, and some nights it's only toast, and nobody has been bored for even a minute. There was just one problem. On Sunday, Pip put down her spoon. "Sire," she said, with a gleam in her eye. "How DEEP do you suppose that a person could make a soup?"`]
 ]},
-{id:'long-dragon-egg',title:'The Dragon Egg at 42 Plum Street',genre:'magic',isNew:1,color:'#C2487A',
+{id:'long-dragon-egg',title:'The Dragon Egg at 42 Plum Street',genre:'magic',color:'#C2487A',
 blurb:`Maya found it under the porch. It's purple. It's warm. And it's starting to crack. An extra-long story about raising something wild, hiding something enormous, and the hardest part of loving anyone at all.`,
 word:['hatch','To break out of an egg and be born.'],
 ask:['How did Maya know it was time to let Plum go?','Who have you had to say goodbye to, even though you loved them?'],
@@ -47,7 +47,7 @@ pages:[
 ['bedroom night|maya sit sad 300|kai hug sad 450 <|*laundry 620,530 1.1|@300,130 It\'s so quiet. And my feet are freezing.',`It was very quiet at 42 Plum Street. The house was too big. The couch was too whole. Maya kept on buying bananas by mistake. She was sad on Monday, and on Tuesday, and for quite a few Tuesdays after that. But whenever it got really bad, she'd think of that second loop. And there, right in the middle of the sad, was a small warm place, about the size of an egg.`],
 ['yard|huge stand joy 470 s1.25|baby cheer joy 640,570 s.42|baby wave joy 740,580 s.36|maya run joy 230|kai cheer joy 90|@240,110 PLUM! You\'re BACK! And who are THESE?',`The next spring, there was a thump in the yard, and Mr. Ott's fence fell down. Maya was out of the door before she'd got both shoes on. There was Plum. She was as big as a bus. She put down her enormous head, and she hummed, and every window in the street began to buzz. Then she lifted up one wing. Out from under it came two very small, very damp, very wobbly noses. One of them looked at Maya's shoe. And ate it.`]
 ]},
-{id:'long-cardboard',title:'The Great Cardboard Grand Prix',genre:'life',isNew:1,color:'#3E8FD0',
+{id:'long-cardboard',title:'The Great Cardboard Grand Prix',genre:'life',color:'#3E8FD0',
 blurb:`No engines. No pedals. Nothing but cardboard, tape, and the steepest hill in town. Sol and Bee are going to build the fastest racer that Juniper Hill has ever seen. If it ever goes in a straight line. An extra-long story about messing up and trying again.`,
 word:['prototype','The first try at building something, so you can find out what needs fixing.'],
 ask:['How many times did Sol and Bee have to start over? What did they learn each time?','Who do you think really won?'],

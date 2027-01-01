@@ -1,5 +1,5 @@
 (window.BOOKS=window.BOOKS||[]).push(
-{id:'ch-stink',title:'Inspector Quackers and the Stolen Stink',series:'Inspector Quackers',genre:'funny',isNew:1,color:'#8CBF3F',
+{id:'ch-stink',title:'Inspector Quackers and the Stolen Stink',series:'Inspector Quackers',genre:'funny',color:'#8CBF3F',
 blurb:`Old Reginald is the smelliest cheese in the world. Tourists come for miles to faint at him. Then one morning, his stink is GONE. So is the smell of the bakery. So is Mr. Skunk's. Somebody is stealing every smell in Pondville, and Inspector Quackers is on the case. Uh-oh.`,
 word:['suspect','A person you think might have done it. (You still need proof!)'],
 ask:['Who really solved the case? How do you know?','Why did Madame Poof take the smells?','Which smell would you miss the most?'],
@@ -179,7 +179,7 @@ QUACKERS AND DOT, it says. DETECTIVES. And below that, there's a line in smaller
 
 Then he ran out of door.`}
 ]},
-{id:'ch-moose',title:'The Summer of Moose',genre:'life',isNew:1,color:'#D9822B',
+{id:'ch-moose',title:'The Summer of Moose',genre:'life',color:'#D9822B',
 blurb:`Nell is scared of exactly one thing, and it's dogs. So when old Mr. Abara breaks his leg, and somebody has to walk his dog all summer, Nell is the very last person who should do it. Especially since the dog is the size of a couch. His name is Moose.`,
 word:['courage','Doing what matters even though you are scared.'],
 ask:['How did Nell\'s fear change? Did it ever go away completely?','What did Mr. Abara mean by "you be scared, and I\'ll be old"?','What would you say to the little boy across the road?'],

@@ -1,5 +1,5 @@
 (window.BOOKS=window.BOOKS||[]).push(
-{id:'ch-wren',title:'Wren Tumbledown and the Clock at the Bottom of the Sky',series:'Wren Tumbledown',genre:'magic',isNew:1,color:'#27407E',
+{id:'ch-wren',title:'Wren Tumbledown and the Clock at the Bottom of the Sky',series:'Wren Tumbledown',genre:'magic',color:'#27407E',
 blurb:`At Hollowlight Academy, people are forgetting things. First it's small things, like hats. Then it's names. Then Professor Starling can't remember Wren at all. The trouble is coming from the lowest tower, where no one ever goes, and a clock that everybody forgot.`,
 word:['memory','Something you remember. Also, the part of you that does the remembering.'],
 ask:['What did the clock run on, and why was that a problem?','Tamsin was angry for a good reason. What was it?','What memory would you never want to lose? Who could you tell it to?'],
@@ -187,7 +187,7 @@ And on the stairs, beside the old scratches, there's a new line. It's carved goo
 
 And underneath that, in handwriting that looks a lot like Wren's: WE DO.`}
 ]},
-{id:'ch-island',title:'The Island of Lost Things',genre:'magic',isNew:1,color:'#1C7C7D',
+{id:'ch-island',title:'The Island of Lost Things',genre:'magic',color:'#1C7C7D',
 blurb:`Where do lost things go? Juno finds out when she climbs into the school's lost-and-found box and comes out on a beach made of buttons. Her grandmother's ring is somewhere on this island. She can take one thing home. Just one. And then she meets a boy called Pim.`,
 word:['magpie','A clever black and white bird that is said to love shiny things.'],
 ask:['Why did Juno choose what she chose? Would you have done the same?','What is the difference between something that\'s lost and something that\'s forgotten?','What have you lost that you hope is on the island?'],

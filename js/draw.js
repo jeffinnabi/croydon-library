@@ -664,6 +664,8 @@ var BG={
 };
 
 /* ---------- scene language ---------- */
+var FACT={animals:1,space:1,people:1,history:1};
+function label(x,y,tx,ty,t){var l=wrap(t,17),m=Math.max.apply(0,l.map(function(a){return a.length;})),w=m*11.6+22,h=l.length*23+12;x=Math.min(Math.max(x,w/2+8),792-w/2);return (tx==null?'':'<path d="M'+x+','+y+' L'+tx+','+ty+'" stroke="#fff" stroke-width="6"/><path d="M'+x+','+y+' L'+tx+','+ty+'" stroke="#24303C" stroke-width="2.5"/>'+C(tx,ty,5,'#fff','#24303C',2.5))+R(x-w/2,y-h/2,w,h,7,'#fff','#24303C',2.5)+l.map(function(a,i){return T(x,y-h/2+24+i*23,a,20,'#24303C');}).join('');}
 function wrap(t,n){var w=t.split(' '),l=[],c='';w.forEach(function(x){if((c+' '+x).trim().length>n&&c){l.push(c);c=x;}else c=(c+' '+x).trim();});l.push(c);return l;}
 function bubble(x,y,t,heads){var n=t.length>34?18:t.length>16?14:16,l=wrap(t,n),m=Math.max.apply(0,l.map(function(a){return a.length;})),w=Math.max(70,m*13.4+36),h=l.length*27+24;
  x=Math.min(Math.max(x,w/2+10),790-w/2);y=Math.min(Math.max(y,h/2+10),560);
@@ -678,7 +680,7 @@ function fx(t,x,y,s,c,r){return G(x,y,s||1,T(0,0,t,70,c||'yellow','Luckiest Guy'
 function num(s){var p=s.split(',');return [parseFloat(p[0]),p[1]==null?null:parseFloat(p[1])];}
 var BASE=1.3;
 function scene(src,cast,genre){
- W=genre==='funny'?4.6:genre==='magic'?3.6:4;INK=genre==='funny'?'#1f1a26':genre==='magic'?'#2a1d4e':genre==='spooky'?'#15121F':'#3a2c38';
+ W=genre==='funny'?4.6:genre==='magic'?3.6:4;INK=genre==='funny'?'#1f1a26':genre==='magic'?'#2a1d4e':genre==='spooky'?'#15121F':'#3a2c38';if(FACT[genre]||genre==='novel'){W=2.4;INK='#24303C';}
  var parts=src.split('|').map(function(s){return s.trim();}).filter(Boolean),b=parts.shift().split(/\s+/),m={};
  b.slice(1).forEach(function(k){var q=k.split('=');m[q[0]]=q[1]||1;});
  if(!BG[b[0]])miss('bg '+b[0]);
@@ -689,6 +691,7 @@ function scene(src,cast,genre){
   var k=p.charAt(0);
   if(k==='@'){var a=p.slice(1).match(/^(\S+)\s+([\s\S]*)$/);later+='\u0001'+a[1]+'\u0002'+a[2];return;}
   if(k==='!'){var f=p.slice(1).match(/^(.*?)\s+(\d+,\d+)(.*)$/);if(!f){miss('fx '+p);return;}var q=num(f[2]),sc=1,cc='yellow',rr=-7;f[3].trim().split(/\s+/).forEach(function(z){if(/^[\d.]+$/.test(z))sc=+z;else if(/^r-?\d+$/.test(z))rr=+z.slice(1);else if(z)cc=z;});talk+=fx(f[1],q[0],q[1],sc,cc,rr);return;}
+  if(k==='^'){var lb=p.slice(1).match(/^(\d+),(\d+)(?:>(\d+),(\d+))?\s+([\s\S]*)$/);if(!lb){miss('label '+p);return;}talk+=label(+lb[1],+lb[2],lb[3]==null?null:+lb[3],+lb[4],lb[5]);return;}
   if(k==='~'){var g=p.slice(1).match(/^(\S+)\s+(\S+)\s+([\s\S]*)$/);var q2=num(g[1]),zz=g[2].split(',');o+=T(q2[0],q2[1],g[3],+zz[0],zz[1]||INK);return;}
   var tk=p.split(/\s+/);
   if(k==='*'){var nm=tk[0].slice(1),pos=num(tk[1]),s=1,c=null,rot=0,fl=false;tk.slice(2).forEach(function(z){if(/^[\d.]+$/.test(z))s=+z;else if(z==='<')fl=true;else if(/^r-?\d+$/.test(z))rot=+z.slice(1);else c=z;});o+=G(pos[0],pos[1],s,prop(nm,c),rot,fl);return;}
@@ -708,8 +711,14 @@ function scene(src,cast,genre){
 }
 function svg(inner,vb,extra){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+(vb||'0 0 800 600')+'" '+(extra||'')+'>'+inner+'</svg>';}
 /* ---------- covers (600 x 800) ---------- */
-var FONT={funny:'Luckiest Guy',magic:'Berkshire Swash',life:'Grandstander',spooky:'Creepster'};
+function lines(l,x,y,sz,f,fill,w,anchor){return l.map(function(t,i){return '<text x="'+x+'" y="'+(y+i*sz*w)+'" font-family="'+f+',serif" font-size="'+sz+'" text-anchor="'+(anchor||'middle')+'" fill="'+fill+'">'+esc(t)+'</text>';}).join('');}
+function factCover(b){var c=col(b.color),l=wrap(b.title.toUpperCase(),14),lg=Math.max.apply(0,l.map(function(x){return x.length;})),sz=Math.min(104,Math.floor(1120/lg),Math.floor(172/l.length)),lum=parseInt(c.substr(1,2),16)*.3+parseInt(c.substr(3,2),16)*.59+parseInt(c.substr(5,2),16)*.11,k=lum>150?'#1B2530':'#fff';
+ return svg('<svg x="0" y="0" width="600" height="560" viewBox="'+(b.crop==null?80:b.crop)+' 0 643 600" preserveAspectRatio="xMidYMid slice">'+scene(b.cover,{},b.genre)+'</svg>'+R(0,548,600,252,0,c,X)+R(0,548,600,10,0,k,X)+lines(l,34,560+(186-l.length*sz*.9)/2+sz*.84,sz,'Passion One',k,.9,'start')+'<text x="34" y="776" font-family="Grandstander,sans-serif" font-weight="700" font-size="25" fill="'+k+'">A true book</text>','0 0 600 800','preserveAspectRatio="none"');}
+function novelCover(b){var l=wrap(b.title,13),lg=Math.max.apply(0,l.map(function(x){return x.length;})),sz=Math.min(82,Math.floor(900/lg)),k=b.light?'#1B2530':'#fff',h=l.length*sz*1.08;
+ return svg('<svg x="0" y="0" width="600" height="800" viewBox="'+(b.crop==null?175:b.crop)+' 0 450 600" preserveAspectRatio="xMidYMid slice">'+scene(b.cover,{},'novel')+'</svg>'+'<rect width="600" height="'+(h+96)+'" fill="'+col(b.color)+'" opacity=".82"/>'+lines(l,40,48+sz*.86,sz,'Young Serif',k,1.08,'start')+'<rect x="40" y="'+(h+58)+'" width="120" height="7" fill="'+k+'"/>','0 0 600 800','preserveAspectRatio="none"');}
+var FONT={funny:'Luckiest Guy',magic:'Berkshire Swash',life:'Grandstander',spooky:'Creepster',animals:'Passion One',space:'Passion One',people:'Passion One',history:'Passion One',novel:'Young Serif'};
 function cover(b){
+ if(FACT[b.genre])return factCover(b);if(b.genre==='novel')return novelCover(b);
  var art=scene(b.cover,b.cast,b.genre),c=col(b.color),f=FONT[b.genre];
  var words=b.title.toUpperCase===undefined?b.title:b.title,mx=b.genre==='funny'?13:b.genre==='magic'?15:15;
  var l=wrap(b.title,b.title.length>26?mx+2:mx),longest=Math.max.apply(0,l.map(function(x){return x.length;}));
@@ -735,5 +744,5 @@ function cover(b){
  if(b.chapters)o+=P('M0,736 H600 V800 H0Z',INK,X)+T(300,780,'A chapter book',34,'#fff');
  return svg(o,'0 0 600 800','preserveAspectRatio="none"');}
 function portrait(c,ex){W=4.6;INK='#1f1a26';var o=c.q?quad(c,'stand',ex):c.th?thing(c,'stand',ex,null):kid(c,'stand',ex,null);var s=c.th==='octo'?204:c.th?190:176,x=c.q?o.hx-s/2:-s/2,y=c.th?-TH[c.th].h-34:c.q?o.hy+40-s*.5:o.hy+30-s*.58;return svg(o.svg,x+' '+y+' '+s+' '+s);}
-window.Art={portrait:portrait,scene:scene,svg:svg,cover:cover,misses:misses,col:col,mix:mix,lt:lt,dk:dk,FONT:FONT,prop:prop,G:G,setInk:function(i,w){INK=i;W=w;},list:{BG:Object.keys(BG),PR:Object.keys(PR),POSE:Object.keys(POSE),EX:Object.keys(EX),HAIR:Object.keys(HAIR),TH:Object.keys(TH),SP:Object.keys(SP)}};
+window.Art={portrait:portrait,kit:{PR:PR,BG:BG,P:P,N:N,E:E,C:C,R:R,G:G,O:O,T:T,X:X,star:star,puff:puff,limb:limb,lt:lt,dk:dk,mix:mix,col:col,hill:hill,sky:sky,tint:tint,rnd:rnd,ink:function(){return INK;}},scene:scene,svg:svg,cover:cover,misses:misses,col:col,mix:mix,lt:lt,dk:dk,FONT:FONT,prop:prop,G:G,setInk:function(i,w){INK=i;W=w;},list:{BG:Object.keys(BG),PR:Object.keys(PR),POSE:Object.keys(POSE),EX:Object.keys(EX),HAIR:Object.keys(HAIR),TH:Object.keys(TH),SP:Object.keys(SP)}};
 })();
